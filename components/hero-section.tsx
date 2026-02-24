@@ -34,7 +34,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20 pb-20 md:pb-32"
     >
       {/* Background decoration */}
       <div className="absolute inset-0 bg-background" />
@@ -114,7 +114,7 @@ export function HeroSection() {
 
             {/* CTA */}
             <div
-              className={`mt-12 flex flex-wrap items-center justify-center gap-4 lg:justify-start transition-all duration-700 delay-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              className={`mt-12 mt-4 flex flex-wrap items-center justify-center gap-4 lg:justify-start transition-all duration-700 delay-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                 }`}
             >
               <a
