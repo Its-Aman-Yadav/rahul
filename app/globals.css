@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 33% 4%;
+    --foreground: 216 12% 91%;
+    --card: 213 28% 9%;
+    --card-foreground: 216 12% 91%;
+    --popover: 213 28% 9%;
+    --popover-foreground: 216 12% 91%;
+    --primary: 28 93% 57%;
+    --primary-foreground: 214 33% 4%;
+    --secondary: 213 22% 16%;
+    --secondary-foreground: 216 12% 91%;
+    --muted: 213 22% 16%;
+    --muted-foreground: 216 7% 64%;
+    --accent: 28 93% 57%;
+    --accent-foreground: 214 33% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 213 22% 16%;
+    --input: 213 22% 16%;
+    --ring: 28 93% 57%;
+    --chart-1: 28 93% 57%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.625rem;
+    --sidebar-background: 214 33% 4%;
+    --sidebar-foreground: 216 12% 91%;
+    --sidebar-primary: 28 93% 57%;
+    --sidebar-primary-foreground: 214 33% 4%;
+    --sidebar-accent: 213 22% 16%;
+    --sidebar-accent-foreground: 216 12% 91%;
+    --sidebar-border: 213 22% 16%;
+    --sidebar-ring: 28 93% 57%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Scroll-triggered animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(28 93% 57% / 0.4); }
+  50% { box-shadow: 0 0 20px 4px hsl(28 93% 57% / 0.15); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out both;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.7s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.7s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+}
+.stagger-children.is-visible > *:nth-child(1) { animation: fadeUp 0.6s ease-out 0.05s both; }
+.stagger-children.is-visible > *:nth-child(2) { animation: fadeUp 0.6s ease-out 0.12s both; }
+.stagger-children.is-visible > *:nth-child(3) { animation: fadeUp 0.6s ease-out 0.19s both; }
+.stagger-children.is-visible > *:nth-child(4) { animation: fadeUp 0.6s ease-out 0.26s both; }
+.stagger-children.is-visible > *:nth-child(5) { animation: fadeUp 0.6s ease-out 0.33s both; }
+.stagger-children.is-visible > *:nth-child(6) { animation: fadeUp 0.6s ease-out 0.40s both; }
+.stagger-children.is-visible > *:nth-child(7) { animation: fadeUp 0.6s ease-out 0.47s both; }
+.stagger-children.is-visible > *:nth-child(8) { animation: fadeUp 0.6s ease-out 0.54s both; }
+
+/* Tilt hover effect */
+.hover-tilt {
+  transition: transform 0.3s ease;
+}
+.hover-tilt:hover {
+  transform: perspective(800px) rotateY(-3deg) rotateX(3deg) scale(1.02);
+}
+
+/* Glow border on hover */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, hsl(28 93% 57% / 0.3), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+.glow-border:hover::after {
+  opacity: 1;
+}
+
+/* Smooth image parallax container */
+.parallax-img {
+  transition: transform 0.3s ease-out;
+}
